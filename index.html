@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f7edf1">
+<title>心动禁区｜地下恋爱模拟</title>
+<style>
+:root{--ink:#332a30;--muted:#887b83;--pink:#c96f94;--rose:#f4dce6;--paper:#fffafc;--line:#efdee5;--red:#bd5965;--green:#648d78}
+*{box-sizing:border-box}body{margin:0;background:#f6eff2;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--paper);padding-bottom:82px;box-shadow:0 0 35px #5b334010}
+header{padding:22px 20px 16px;background:linear-gradient(145deg,#f7e5ec,#fff7fa);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:#a66c83;font-weight:700}.brand{font-family:Georgia,serif;font-size:28px;letter-spacing:1px;margin:5px 0}.sub{font-size:12px;color:var(--muted)}
+.dayline{display:flex;justify-content:space-between;align-items:center;margin-top:17px;font-size:12px}.pill{background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:20px}
+main{padding:16px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 5px 16px #6e42500a}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.65}.stats{display:grid;grid-template-columns:1fr 1fr;gap:13px}.stat-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.num{font-weight:750;font-variant-numeric:tabular-nums}.track{height:7px;background:#f2e9ed;border-radius:9px;overflow:hidden}.fill{height:100%;border-radius:9px;background:var(--pink);transition:width .25s}.fill.danger{background:#c66a70}.smallstats{display:flex;gap:8px;margin-top:13px}.smallstat{flex:1;background:#fbf6f8;border-radius:10px;padding:9px;text-align:center}.smallstat b{display:block;font-size:17px}.smallstat span{font-size:10px;color:var(--muted)}
+.notice{background:#fbf2f6;border-left:3px solid var(--pink);padding:11px 12px;border-radius:8px;font-size:12px;line-height:1.65}
+.action{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f4eaee}.action:first-of-type{border-top:0}.action .emoji{font-size:22px;width:30px;text-align:center}.action .desc{flex:1}.action strong{font-size:13px;display:block}.action small{font-size:11px;color:var(--muted)}button{border:0;font:inherit;cursor:pointer}.choose{background:#f5e3eb;color:#92536e;border-radius:20px;padding:8px 13px;font-size:11px;font-weight:700}.choose:disabled{opacity:.35}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 5px max(8px,env(safe-area-inset-bottom));z-index:5}.tab{flex:1;background:transparent;color:#9a8b92;font-size:10px;padding:6px 0}.tab span{display:block;font-size:18px;margin-bottom:3px}.tab.active{color:var(--pink);font-weight:800}
+.primary{width:100%;background:#b96889;color:white;border-radius:12px;padding:13px;font-weight:700;margin-top:10px}.secondary{background:#f6edf1;color:#8d5a70;border-radius:11px;padding:10px 13px;font-size:12px}
+.choice{width:100%;text-align:left;background:#fff9fb;border:1px solid var(--line);border-radius:11px;padding:12px;margin:6px 0;color:var(--ink);font-size:13px;line-height:1.5}.choice:active{background:#f8e9ef}
+.chat{background:#f8f1f4;padding:12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.7}.bubble{background:white;padding:9px 12px;border-radius:13px;margin:7px 0;max-width:88%}.bubble.me{margin-left:auto;background:#f1dce6}
+.logitem{border-bottom:1px solid #f3e9ed;padding:10px 0;font-size:12px;line-height:1.6}.logitem:last-child{border:0}.tag{font-size:10px;background:#f6e8ee;color:#995c76;padding:3px 7px;border-radius:10px;margin-right:5px}
+.hidden{display:none}.ending{text-align:center;padding:28px 15px}.ending .symbol{font-size:54px;margin:10px}.ending h1{font-size:25px}.ending p{font-size:13px;line-height:1.8;color:var(--muted)}
+@media(min-width:520px){body{padding:18px 0}.app{border-radius:24px;overflow:hidden;min-height:calc(100vh - 36px)}.tabs{bottom:18px;border-radius:0 0 24px 24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="eyebrow">A SECRET LOVE STORY · IDOL LIFE SIMULATION</div>
+ <div class="brand">心动禁区</div>
+ <div class="sub">在聚光灯下，守住只属于你们的秘密。</div>
+ <div class="dayline"><span id="dayLabel">出道活动期 · 第 1 / 14 天</span><span class="pill" id="phaseLabel">回归准备期</span></div>
+</header>
+<main>
+<section id="home">
+ <div class="panel">
+  <h2>今日状态</h2>
+  <div class="stats">
+   <div><div class="stat-top"><span>恋爱度</span><b class="num" id="loveNum">42%</b></div><div class="track"><div class="fill" id="loveBar" style="width:42%"></div></div></div>
+   <div><div class="stat-top"><span>危险程度</span><b class="num" id="riskNum">8%</b></div><div class="track"><div class="fill danger" id="riskBar" style="width:8%"></div></div></div>
+  </div>
+  <div class="smallstats">
+   <div class="smallstat"><b id="fameNum">35</b><span>事业人气</span></div>
+   <div class="smallstat"><b id="energyNum">90</b><span>体力</span></div>
+   <div class="smallstat"><b id="teamNum">80</b><span>队友信任</span></div>
+   <div class="smallstat"><b id="trustNum">65</b><span>男友信任</span></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>今日行程安排</h2>
+  <div class="muted" style="margin-bottom:10px">每天三个时段各安排一项行动。公开行程能稳住事业，私人时间则需要谨慎安排。</div>
+  <div id="slots"></div>
+  <button class="primary" id="endDay" onclick="finishDay()">结束今天 · 前往明天</button>
+ </div>
+ <div class="notice" id="dailyNote">经纪人提醒：这段时间是回归准备期，练习和团体活动优先。晚上别忘了查看消息。</div>
+</section>
+<section id="schedule" class="hidden">
+ <div class="panel"><h2>行程手册</h2><p class="muted">公司会不定期安排团体与个人活动。完成公开行程有助于维持事业节奏，也会消耗体力。</p><div id="scheduleDetails"></div></div>
+</section>
+<section id="love" class="hidden">
+ <div class="panel"><h2>只有你们知道的事</h2>
+  <div class="chat"><b>男友 · 22:46</b><div class="bubble">今天结束练习了吗？我刚刚经过你们练习室，灯还亮着。</div><div class="bubble me">快结束了。你也别练太晚。</div><div class="bubble">嗯。其实有点想见你，但这周行程都好满。</div></div>
+  <h3>给他发一条消息</h3>
+  <button class="choice" onclick="message('温柔回应',5,0,3)">「我也想你。等这轮行程结束，我们好好约会。」</button>
+  <button class="choice" onclick="message('关心他的状态',3,0,5)">「今天吃饭了吗？别总是忙到忘记吃东西。」</button>
+  <button class="choice" onclick="message('简短回复',1,0,-2)">「嗯嗯，早点休息。」</button>
+  <p class="muted">聊天每天可进行一次。频繁联系也可能留下数字痕迹，因此请留意风险。</p>
+ </div>
+ <div class="panel"><h2>约会计划</h2><p class="muted">选择私下见面的方式。行程越隐蔽越安全，但并不代表完全没有风险。</p>
+  <button class="choice" onclick="dateChoice('公司附近的私人练习室',9,3,8)">🎧 公司附近的私人练习室 <small>恋爱度 +9 · 危险 +3 · 体力 -8</small></button>
+  <button class="choice" onclick="dateChoice('深夜外带咖啡散步',7,5,10)">🌙 深夜外带咖啡散步 <small>恋爱度 +7 · 危险 +5 · 体力 -10</small></button>
+  <button class="choice" onclick="dateChoice('各自在家视频通话',4,0,2)">📱 各自在家视频通话 <small>恋爱度 +4 · 危险 +0 · 体力 -2</small></button>
+  <button class="choice" onclick="dateChoice('取消见面，改天补偿',-1,-1,0)">🗓️ 取消见面，改天补偿 <small>恋爱度 -1 · 危险 -1</small></button>
+ </div>
+</section>
+<section id="events" class="hidden">
+ <div class="panel"><h2>圈内动态</h2><div id="eventFeed"></div></div>
+</section>
+<section id="phone" class="hidden">
+ <div class="panel"><h2>私人手机</h2><div class="chat"><b>经纪人 · 09:12</b><div>今天的行程表已经发到群里了，记得确认。最近回归期，尽量不要单独行动。</div></div><div class="chat"><b>男友 · 昨晚 23:51</b><div>到宿舍了吗？今天辛苦了。晚安。</div></div><div class="chat"><b>队友 · 08:30</b><div>下楼一起吃早餐吗？我帮你留了位置。</div></div><p class="muted">提醒：截图、定位分享、共同出入记录，都可能成为被猜测的线索。</p></div>
+</section>
+<section id="result" class="hidden"></section>
+</main>
+<nav class="tabs">
+ <button class="tab active" onclick="showTab('home',this)"><span>⌂</span>首页</button>
+ <button class="tab" onclick="showTab('schedule',this)"><span>▦</span>行程</button>
+ <button class="tab" onclick="showTab('love',this)"><span>♡</span>恋爱</button>
+ <button class="tab" onclick="showTab('events',this)"><span>◉</span>动态</button>
+ <button class="tab" onclick="showTab('phone',this)"><span>▣</span>手机</button>
+</nav>
+</div>
+<script>
+const state={day:1,love:42,risk:8,fame:35,energy:90,team:80,trust:65,slots:[null,null,null],chatToday:false,dateToday:false,ended:false,finished:false,logs:["签约后的第一个回归周期开始了。你和同公司的男团成员确认了关系。"],events:[]};
+const slotNames=["上午 · 09:00—12:00","下午 · 13:00—18:00","晚上 · 19:00—23:00"];
+const actions=[
+ {name:"团体舞蹈练习",icon:"🩰",desc:"和成员一起打磨回归舞台",effect:[0,0,2,-12,2,0],kind:"work"},
+ {name:"音乐节目预录",icon:"🎤",desc:"提高舞台曝光，行程较紧",effect:[0,0,5,-18,1,0],kind:"work"},
+ {name:"个人杂志拍摄",icon:"📸",desc:"积累个人曝光与时尚资源",effect:[0,0,4,-8,0,0],kind:"work"},
+ {name:"和队友吃饭",icon:"🍜",desc:"维持团体关系与日常默契",effect:[0,0,0,4,7,0],kind:"team"},
+ {name:"声乐课与个人练习",icon:"🎼",desc:"为下一次舞台做准备",effect:[0,0,2,-9,0,0],kind:"work"},
+ {name:"回宿舍休息",icon:"🛏️",desc:"恢复体力，减少疲劳",effect:[0,0,0,20,0,0],kind:"rest"},
+ {name:"和男友秘密见面",icon:"🤍",desc:"短暂相处，记得评估周围环境",effect:[8,3,0,-10,0,5],kind:"date"}
+];
+function clamp(n){return Math.max(0,Math.min(100,n))}
+function log(t){state.logs.unshift(`第${state.day}天 · ${t}`);state.events=state.logs.slice(0,12)}
+function update(){
+ document.getElementById('dayLabel').textContent=`出道活动期 · 第 ${Math.min(state.day,14)} / 14 天`;
+ document.getElementById('phaseLabel').textContent=state.day<=4?'回归准备期':state.day<=9?'打歌宣传期':'活动收尾期';
+ for(const [id,key] of [['loveNum','love'],['riskNum','risk'],['fameNum','fame'],['energyNum','energy'],['teamNum','team'],['trustNum','trust']])document.getElementById(id).textContent=state[key]+(key==='love'||key==='risk'?'%':'');
+ document.getElementById('loveBar').style.width=state.love+'%';document.getElementById('riskBar').style.width=state.risk+'%';
+ document.getElementById('slots').innerHTML=state.slots.map((a,i)=>`<div class="action"><div class="emoji">${a? a.icon:'◷'}</div><div class="desc"><strong>${slotNames[i]}</strong><small>${a?a.name:'尚未安排'}</small></div><button class="choose" onclick="pick(${i})" ${a?'disabled':''}>${a?'已安排':'选择'}</button></div>`).join('');
+ document.getElementById('endDay').disabled=state.slots.some(x=>!x)||state.finished;
+ document.getElementById('endDay').style.opacity=state.slots.some(x=>!x)?'.5':'1';
+ document.getElementById('eventFeed').innerHTML=state.logs.map(x=>`<div class="logitem">${x}</div>`).join('');
+ document.getElementById('scheduleDetails').innerHTML=state.logs.slice(0,8).map(x=>`<div class="logitem">${x}</div>`).join('');
+}
+function pick(i){
+ if(state.slots[i]||state.finished)return;
+ const choices=actions.map((a,j)=>`${j+1}. ${a.icon} ${a.name}｜${a.desc}`).join('\n');
+ const raw=prompt(`${slotNames[i]}\n请选择行动（输入编号 1-${actions.length}）：\n\n${choices}`);
+ const n=Number(raw)-1;if(!Number.isInteger(n)||n<0||n>=actions.length)return;
+ const a=actions[n];if(a.kind==='date'&&state.dateToday){alert('今天已经安排过私人约会了。');return}
+ if(state.energy<Math.max(0,-a.effect[3])){alert('体力不足。可以先安排休息，或调整其他时段。');return}
+ state.slots[i]=a;apply(a.effect);log(`安排了「${a.name}」。`);update();
+}
+function apply(e){state.love=clamp(state.love+e[0]);state.risk=clamp(state.risk+e[1]);state.fame=clamp(state.fame+e[2]);state.energy=clamp(state.energy+e[3]);state.team=clamp(state.team+e[4]);state.trust=clamp(state.trust+e[5])}
+function message(label,l,r,t){if(state.chatToday){alert('今天已经聊过天了，给彼此留一点工作时间吧。');return}state.chatToday=true;apply([l,r,0,0,0,t]);log(`你选择了「${label}」的消息回复。`);update();alert(`消息已发送。恋爱度 ${l>=0?'+':''}${l}，危险程度 ${r>=0?'+':''}${r}。`)}
+function dateChoice(place,l,r,e){if(state.dateToday){alert('今天已经安排过约会了。');return}if(state.energy<e){alert('今天太累了，体力不足以完成这次安排。');return}state.dateToday=true;apply([l,r,0,-e,0,4]);log(`你们选择了「${place}」。`);update();alert(`约会安排完成：恋爱度 ${l>=0?'+':''}${l}，危险程度 ${r>=0?'+':''}${r}。`)}
+function finishDay(){
+ if(state.slots.some(x=>!x))return;
+ state.ended=true;
+ let event='';
+ if(state.day===3){event='队友说最近常在公司走廊看到你。你笑着说只是练习时间变长了。';state.risk=clamp(state.risk+3);state.team=clamp(state.team+2)}
+ else if(state.day===6){event='男友发来消息：这周末有半天空档，要不要一起吃饭？';state.trust=clamp(state.trust+3)}
+ else if(state.day===9){event='粉丝论坛出现了关于同公司艺人行程重合的讨论，暂时没有指向你们。';state.risk=clamp(state.risk+5)}
+ else if(state.day===12){event='经纪人提醒近期媒体关注度上升，要求艺人注意私人行程。';state.risk=clamp(state.risk+3)}
+ else{event='今天平稳结束。你终于有时间喘口气。';state.energy=clamp(state.energy+5)}
+ if(event)log(event);
+ if(state.risk>=100){endGame(false);return}
+ if(state.day>=14){endGame(state.love>=100&&state.risk===0);return}
+ state.day++;state.slots=[null,null,null];state.chatToday=false;state.dateToday=false;state.ended=false;
+ document.getElementById('dailyNote').textContent=event||'新的一天开始了。留意公司行程，也别忘了照顾自己的状态。';
+ update();showTab('home',document.querySelector('.tab'));
+}
+function endGame(best){
+ state.finished=true;
+ document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+ const el=document.getElementById('result');el.classList.remove('hidden');
+ el.innerHTML=`<div class="panel ending"><div class="symbol">${best?'🏆':'📸'}</div><div class="eyebrow">END OF STORY · DAY ${state.day}</div><h1>${best?'BEST COUPLE':'恋情曝光'}</h1><p>${best?'十四天的忙碌与小心翼翼，终于换来了属于你们的圆满。你们把事业做好，也把这段感情守护到了最后。最佳情侣称号，属于你们。':'某个看似寻常的细节被拼凑起来，恋情最终曝光。经纪公司的电话、粉丝的讨论、队友欲言又止的目光同时涌来。故事在聚光灯下迎来结局。'}</p><div class="smallstats"><div class="smallstat"><b>${state.love}%</b><span>最终恋爱度</span></div><div class="smallstat"><b>${state.risk}%</b><span>最终危险程度</span></div></div><button class="primary" onclick="location.reload()">重新开始</button></div>`;
+ document.querySelector('.tabs').classList.add('hidden');
+}
+function showTab(id,btn){if(state.finished)return;document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');}
+update();
+</script>
+</body>
+</html>
